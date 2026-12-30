@@ -56,3 +56,9 @@ JavaScript sin paso de compilación, [three.js](https://threejs.org/) para los g
 ## Créditos
 
 Usa mapas, fotos y datos de NASA, USGS, NOAA, ESA/Hubble, ESO y Solar System Scope, entre otros. La autoría completa y las licencias están en [CREDITOS.md](CREDITOS.md) y en [`licencias/`](licencias/). Si compartes el proyecto, inclúyelos. Ninguna de estas instituciones respalda el proyecto.
+
+## Licencia
+
+El código propio y los textos del proyecto tienen licencia [MIT](LICENSE): puedes usarlos, modificarlos y compartirlos si conservas el aviso de autoría.
+
+La licencia MIT **no** cubre el material de terceros, que mantiene la suya: los mapas y las fotos de `texturas/` (y las imágenes derivadas de ellos), los catálogos de `datos/`, el tipo de letra y las bibliotecas de `js/lib/`. Por ejemplo, `datos/estrellas.js` es CC BY-SA 4.0. El detalle está en [CREDITOS.md](CREDITOS.md) y en [`licencias/`](licencias/).

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sistema Solar realista</title>
+<meta name="description" content="Modelo 3D educativo y a escala del Sistema Solar y del universo que lo rodea.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='7.500' fill='%23ecd9ae'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='4' fill='none' stroke='%23ecd9ae' stroke-width='1.600' transform='rotate(-20 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tipografia.css">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<canvas id="lienzo" tabindex="0" aria-label="Vista en tres dimensiones del universo. Usa las flechas para girar y las teclas más y menos para acercarte."></canvas>
+<div id="etiquetas" aria-hidden="true" hidden></div>
+
+<div id="ui" hidden>
+  <header id="barra"><nav id="ruta" aria-label="Dónde estás"></nav><div id="herr" role="toolbar" aria-label="Herramientas"></div></header>
+  <div id="regla" role="group" aria-label="Regla de escalas"><div class="via"></div><div id="asa" role="slider" tabindex="0" aria-label="Tamaño de lo que se ve" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i><span></span></div></div>
+  <aside id="cajon" class="panel" hidden></aside>
+  <aside id="ficha" class="panel" hidden></aside>
+  <div id="obs" class="panel" hidden></div>
+  <div id="leyenda" aria-hidden="true"></div>
+  <section id="relato" class="panel" aria-label="Recorrido guiado" hidden></section>
+  <div id="calen" class="panel" hidden></div>
+  <footer id="pie">
+    <div id="mundos"><div id="lunas" class="tira" role="group" aria-label="Lunas" hidden></div><div id="planetas" class="tira" role="group" aria-label="Mundos principales"></div></div>
+    <div id="reloj"><button id="fecha" class="num" aria-label="Cambiar la fecha"></button><div class="mandos"><span id="ritmo" aria-live="polite"></span><button id="menos" aria-label="Tiempo más lento, o hacia atrás"></button><button id="jugar" aria-label="Pausar"></button><button id="mas" aria-label="Tiempo más rápido"></button><button id="ahora">Ahora</button></div></div>
+  </footer>
+  <div id="aviso" role="status" hidden></div>
+</div>
+<div id="compara" role="dialog" aria-label="Comparar mundos" hidden></div>
+
+<main id="portada">
+  <h1>Sistema Solar realista</h1>
+  <p class="ent">El Sol, sus planetas y todo el universo que los rodea, a escala y en su posición real de hoy. Acércate a una roca de medio kilómetro o aléjate hasta el borde de lo que se puede ver.</p>
+  <div id="carga"><div><i></i></div><p>Preparando la Tierra…</p></div>
+  <div class="bots" id="bots" hidden><button class="bot pri" id="explorar">Explorar</button><button class="bot" id="peli">Ver la película</button><button class="bot" id="guiar">Recorridos guiados</button></div>
+</main>
+<noscript><p style="position:fixed;inset:0;z-index:40;background:#000;color:#fff;padding:2em">Activa JavaScript para ver el modelo.</p></noscript>
+
+<script src="js/lib/three.min.js"></script>
+<script src="js/lib/astronomy.browser.min.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="texturas/indice.js"></script>
+<script src="datos/lunas.js"></script>
+<script src="datos/menores.js"></script>
+<script src="datos/apofis.js"></script>
+<script src="datos/estrellas.js"></script>
+<script src="datos/constelaciones.js"></script>
+<script src="datos/anillos.js"></script>
+<script src="datos/miniaturas.js"></script>
+<script src="js/efemerides.js"></script>
+<script src="js/texturas.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/atmosfera.js"></script>
+<script src="js/planeta-glsl.js"></script>
+<script src="js/interior.js"></script>
+<script src="js/contenido.js"></script>
+<script src="js/contenido-cosmos.js"></script>
+<script src="js/contenido-constelaciones.js"></script>
+<script src="js/fuentes.js"></script>
+<script src="js/planeta.js"></script>
+<script src="js/sol.js"></script>
+<script src="js/anillos.js"></script>
+<script src="js/estrellas.js"></script>
+<script src="js/orbitas.js"></script>
+<script src="js/camara.js"></script>
+<script src="js/post.js"></script>
+<script src="js/cuerpos.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/galaxias.js"></script>
+<script src="js/universo.js"></script>
+<script src="js/nebulosas.js"></script>
+<script src="js/agujero.js"></script>
+<script src="js/menores.js"></script>
+<script src="js/penachos.js"></script>
+<script src="js/naves-modelos.js"></script>
+<script src="js/naves.js"></script>
+<script src="js/sistemas.js"></script>
+<script src="js/aterrizadas.js"></script>
+<script src="js/paisaje.js"></script>
+<script src="js/vistas.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/etiquetas.js"></script>
+<script src="js/fichas.js"></script>
+<script src="js/ysi.js"></script>
+<script src="js/choque.js"></script>
+<script src="js/cine.js"></script>
+<script src="js/interfaz.js"></script>
+<script src="js/comparador.js"></script>
+<script src="js/recorridos.js"></script>
+<script src="js/preguntas.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
